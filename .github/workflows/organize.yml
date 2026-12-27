@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/organize.yml'
+      - 'prayer-github-site.zip'
   workflow_dispatch:
 permissions:
   contents: write
@@ -36,6 +37,20 @@ jobs:
               if [ -n "$inner" ]; then
                 d=$(dirname "$inner")
                 cp -a "$d"/. chinese/
+                rm -rf "$d"
+              fi
+            fi
+          fi
+          if [ -f prayer-github-site.zip ]; then
+            rm -rf prayer
+            mkdir -p prayer
+            unzip -o prayer-github-site.zip -d prayer
+            rm prayer-github-site.zip
+            if [ ! -f prayer/index.html ]; then
+              inner=$(find prayer -mindepth 2 -maxdepth 2 -name index.html | head -1)
+              if [ -n "$inner" ]; then
+                d=$(dirname "$inner")
+                cp -a "$d"/. prayer/
                 rm -rf "$d"
               fi
             fi
