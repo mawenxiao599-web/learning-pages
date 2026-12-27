@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>تعلّم الصينية للتجارة والحياة</title>
+<style>
+  :root{
+    --bg:#f7f1e3; --surface:#fffdf7; --surface2:#e8f0ec; --text:#12262b; --dim:#5d7378;
+    --border:#ddd2ba; --accent:#0b5563; --on-accent:#fff; --amber:#e8a33d; --coral:#d95d39;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1d21; --surface:#16303a; --surface2:#1d3d47; --text:#f2ead8; --dim:#a8bcbf;
+      --border:#2a4a54; --accent:#2a9db3; --on-accent:#06222a; --coral:#e8765a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+  .zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;unicode-bidi:isolate}
+  main{max-width:42rem;margin:0 auto;padding:1rem 1rem 7rem}
+  button{font:inherit;cursor:pointer;min-height:2.25rem}
+  button:disabled{opacity:.55;cursor:default}
+  .title{font-size:2rem;line-height:1.35;margin:.5rem 0}
+  .title-sm{font-size:1.5rem;margin:.5rem 0}
+  .accent{color:var(--accent)} .amber{color:var(--amber)} .coral{color:var(--coral)}
+  .dim{color:var(--dim)} .small{font-size:.85rem} .bold{font-weight:700} .center{text-align:center}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.25rem;text-align:center}
+  .stat-num{font-size:1.5rem;font-weight:800;margin:0}
+  .stat-label{font-size:.75rem;color:var(--dim);margin:.25rem 0 0}
+  .btn{display:block;width:100%;border:0;border-radius:999px;padding:.8rem 1rem;font-weight:700;margin-top:.75rem}
+  .btn-amber{background:var(--amber);color:#3a2a05}
+  .btn-accent{background:var(--accent);color:var(--on-accent)}
+  .btn-soft{background:var(--surface2);color:var(--dim)}
+  h2{font-size:1.25rem;margin:1.75rem 0 .5rem}
+  .item{display:flex;gap:.75rem;align-items:flex-start}
+  .item-body{min-width:0;flex:1}
+  .zh-big{font-size:1.9rem;font-weight:700;line-height:1.4;margin:0;text-align:right}
+  .py{margin:.25rem 0 0;color:var(--accent);text-align:right;font-size:1.05rem}
+  .ar{margin:.25rem 0 0;color:var(--dim)}
+  .play-btn{flex-shrink:0;width:3rem;height:3rem;border:0;border-radius:50%;
+    background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center}
+  .play-big{width:4rem;height:4rem;border:0;border-radius:50%;background:var(--accent);
+    color:var(--on-accent);display:flex;align-items:center;justify-content:center;margin:0 auto}
+  .follow{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .rec-btn{border:0;border-radius:999px;padding:.5rem 1rem;background:var(--coral);color:#fff;font-weight:600;font-size:.9rem}
+  .listen-btn{border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;background:transparent;color:var(--accent);font-weight:600;font-size:.9rem}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,93,57,.45)}100%{box-shadow:0 0 0 14px rgba(217,93,57,0)}}
+  .recording{animation:pulse 1s ease-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spinner{animation:spin .8s linear infinite}
+  .link{background:none;border:0;color:var(--accent);font-weight:600;padding:.35rem 0;text-align:right}
+  .back{font-size:1rem}
+  .continue{display:block;width:100%;text-align:right;border:0;border-radius:1rem;padding:1rem;
+    background:var(--accent);color:var(--on-accent)}
+  .continue-sub{display:block;font-size:.85rem;opacity:.85}
+  .continue-title{display:block;font-size:1.5rem;font-weight:800}
+  .continue-zh{display:block;font-size:1.1rem;opacity:.9;text-align:right}
+  .units{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.25rem}
+  .unit-card{text-align:right;color:var(--text)}
+  .unit-card b{display:block}
+  .unit-card span{font-size:.85rem;color:var(--dim)}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+  .chip{border:0;border-radius:999px;padding:.5rem 1rem;background:var(--surface2);color:var(--text);font-weight:700;font-size:.9rem}
+  .chip-on{background:var(--accent);color:var(--on-accent)}
+  .list{display:grid;gap:.6rem;margin-top:1rem}
+  .lesson-row{display:flex;align-items:center;gap:.75rem;text-align:right;color:var(--text);width:100%}
+  .badge{flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--surface2);
+    color:var(--dim);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .badge-done{background:var(--accent);color:var(--on-accent)}
+  .lesson-meta{flex:1;min-width:0}
+  .lesson-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lesson-meta span{display:block;text-align:right;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quiz-score{font-size:.75rem;font-weight:800;color:var(--amber)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.25rem}
+  .row2 .btn{margin-top:0}
+  .prev-next{display:flex;justify-content:space-between;margin-top:.75rem}
+  input{width:100%;border:1px solid var(--border);border-radius:999px;padding:.8rem 1.25rem;
+    font:inherit;background:var(--surface);color:var(--text);outline:none;margin-top:.75rem}
+  .quiz-card{padding:1.25rem}
+  .quiz-q{text-align:center;font-size:1.25rem;font-weight:800}
+  .opts{display:grid;gap:.5rem;margin-top:1.25rem}
+  .opt{border:0;border-radius:.75rem;padding:.8rem 1rem;background:var(--surface2);color:var(--text);
+    font-size:1.5rem;font-weight:600}
+  .opt-right{background:var(--accent);color:#fff}
+  .opt-wrong{background:var(--coral);color:#fff}
+  .opt-py{display:block;font-size:.85rem;font-weight:400}
+  .result{text-align:center;padding:1.5rem}
+  .result-num{font-size:2.5rem;font-weight:800;color:var(--accent);margin:0}
+  #notice{display:none;border-radius:.75rem;padding:.6rem 1rem;background:var(--surface2);
+    color:var(--coral);font-size:.9rem;margin-bottom:.75rem}
+  nav{position:fixed;inset-inline:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);
+    padding-bottom:env(safe-area-inset-bottom)}
+  nav .nav-inner{max-width:42rem;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+  nav button{background:none;border:0;padding:.55rem 0;color:var(--dim);font-size:.75rem;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:.15rem}
+  nav button.nav-on{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <p id="notice" role="status"></p>
+  <div id="app"></div>
+</main>
+<nav aria-label="التنقل الرئيسي">
+  <div class="nav-inner">
+    <button type="button" data-tab-btn="home" aria-label="الرئيسية">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5 M5 9.5V21h14V9.5"/></svg>
+      الرئيسية</button>
+    <button type="button" data-tab-btn="lessons" aria-label="الدروس">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      الدروس</button>
+    <button type="button" data-tab-btn="vocab" aria-label="المفردات">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-4.3-4.3"/></svg>
+      المفردات</button>
+    <button type="button" data-tab-btn="quiz" aria-label="اختبار">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      اختبار</button>
+  </div>
+</nav>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
