@@ -41,7 +41,7 @@ function ctx() {
   if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
   return actx;
 }
-function lessonFile(id) { return "lesson-" + String(id).padStart(3, "0") + "-v2.mp3"; }
+function lessonFile(id) { return "lesson-" + String(id).padStart(3, "0") + "-v3.mp3"; }
 function loadAudio(lessonId) {
   if (buffers.has(lessonId)) return Promise.resolve(buffers.get(lessonId));
   if (pending.has(lessonId)) return pending.get(lessonId);
