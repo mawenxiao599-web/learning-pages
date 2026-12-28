@@ -3,68 +3,63 @@ on:
   push:
     paths:
       - '.github/workflows/organize.yml'
+      - 'english-github-site.zip'
       - 'prayer-github-site.zip'
+      - 'chinese-github-site.zip'
+      - 'arabic-github-site.zip'
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   organize:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Organize files
+      - name: Unzip site packages into folders
         run: |
-          set -e
-          if [ -f arabic-github-site.zip ]; then
-            mkdir -p arabic
-            unzip -o arabic-github-site.zip -d arabic
-            rm arabic-github-site.zip
-            if [ ! -f arabic/index.html ]; then
-              inner=$(find arabic -mindepth 2 -maxdepth 2 -name index.html | head -1)
-              if [ -n "$inner" ]; then
-                d=$(dirname "$inner")
-                cp -a "$d"/. arabic/
-                rm -rf "$d"
+          organize() {
+            zip="$1"; dir="$2"
+            if [ -f "$zip" ]; then
+              rm -rf "$dir"
+              mkdir -p "$dir"
+              unzip -o "$zip" -d "$dir"
+              rm -f "$zip"
+              if [ ! -f "$dir/index.html" ]; then
+                inner=$(find "$dir" -mindepth 2 -maxdepth 3 -name index.html | head -n 1)
+                if [ -n "$inner" ]; then
+                  src=$(dirname "$inner")
+                  cp -a "$src"/. "$dir"/
+                  rm -rf "$src"
+                fi
               fi
+              rm -rf "$dir/__MACOSX"
             fi
-          fi
-          if [ -f chinese-github-site.zip ]; then
-            mkdir -p chinese
-            unzip -o chinese-github-site.zip -d chinese
-            rm chinese-github-site.zip
-            if [ ! -f chinese/index.html ]; then
-              inner=$(find chinese -mindepth 2 -maxdepth 2 -name index.html | head -1)
-              if [ -n "$inner" ]; then
-                d=$(dirname "$inner")
-                cp -a "$d"/. chinese/
-                rm -rf "$d"
-              fi
-            fi
-          fi
-          if [ -f prayer-github-site.zip ]; then
-            rm -rf prayer
-            mkdir -p prayer
-            unzip -o prayer-github-site.zip -d prayer
-            rm prayer-github-site.zip
-            if [ ! -f prayer/index.html ]; then
-              inner=$(find prayer -mindepth 2 -maxdepth 2 -name index.html | head -1)
-              if [ -n "$inner" ]; then
-                d=$(dirname "$inner")
-                cp -a "$d"/. prayer/
-                rm -rf "$d"
-              fi
-            fi
-          fi
-          if [ -f index.html ] && [ ! -f prayer/index.html ]; then
-            mkdir -p prayer
-            mv index.html prayer/index.html
-          fi
-          cat > index.html <<'HTML'
-          <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学习页面</title></head><body><h1>学习页面</h1><ul><li><a href="arabic/">阿拉伯语学习</a></li><li><a href="chinese/">中文学习</a></li><li><a href="prayer/">礼拜学习</a></li></ul></body></html>
-          HTML
-          ls -R | head -100
+          }
+          organize english-github-site.zip english
+          organize prayer-github-site.zip prayer
+          organize chinese-github-site.zip chinese
+          organize arabic-github-site.zip arabic
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          if p.exists() and pathlib.Path('english/index.html').exists():
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              if 'english/' not in s:
+                  item = '<li><a href="english/">English</a></li>'
+                  if '</ul>' in s:
+                      s = s.replace('</ul>', item + '</ul>', 1)
+                  elif '</body>' in s:
+                      s = s.replace('</body>', '<ul>' + item + '</ul></body>', 1)
+                  else:
+                      s += '<ul>' + item + '</ul>'
+                  p.write_text(s, encoding='utf-8')
+          PY
+      - name: Commit organized files
+        run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Organize site files"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Organize site packages [skip ci]"
           git push
